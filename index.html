@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prashant Gupta — Operations & Strategy · MBBS Abroad Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0B1120;
+  --ink2: #1E2D4A;
+  --teal: #0B7A6E;
+  --teal-light: #E0F4F1;
+  --lime: #6BBF3C;
+  --lime-light: #EDF7E3;
+  --gold: #D4971A;
+  --gold-light: #FDF5E0;
+  --cream: #F7F5F0;
+  --white: #FFFFFF;
+  --muted: #6B7B96;
+  --border: rgba(11,17,32,0.09);
+  --border2: rgba(11,17,32,0.15);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.6}
+
+/* ─── CURSOR DOT ─── */
+.cursor{position:fixed;width:8px;height:8px;background:var(--teal);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .15s;mix-blend-mode:multiply}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1rem 6vw;background:rgba(247,245,240,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-brand{display:flex;align-items:center;gap:.7rem}
+.nav-initials{width:36px;height:36px;background:var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;letter-spacing:.04em}
+.nav-name{font-weight:600;font-size:.9rem;color:var(--ink)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.82rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:.03em;transition:color .2s}
+.nav-links a:hover{color:var(--teal)}
+.nav-cta{background:var(--ink);color:#fff;padding:.5rem 1.3rem;border-radius:50px;font-weight:600;font-size:.82rem;text-decoration:none;transition:background .2s;letter-spacing:.02em}
+.nav-cta:hover{background:var(--teal)}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 480px;align-items:center;padding:7rem 6vw 4rem;gap:5rem;position:relative;overflow:hidden}
+.hero-accent{position:absolute;right:-8%;top:5%;width:55vw;height:90vh;background:var(--ink);border-radius:40% 60% 55% 45%/50% 45% 55% 50%;opacity:.035;z-index:0}
+.hero-accent2{position:absolute;right:10%;bottom:-10%;width:28vw;height:28vw;background:var(--teal);border-radius:50%;opacity:.04;z-index:0}
+.hero-left{position:relative;z-index:1}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;padding:.38rem 1rem;border:1px solid rgba(11,122,110,.22);background:rgba(11,122,110,.06);border-radius:50px;margin-bottom:1.6rem;animation:up .7s ease both}
+.hero-eyebrow span{width:5px;height:5px;background:var(--teal);border-radius:50%;display:inline-block}
+.hero-eyebrow p{font-size:.72rem;font-weight:600;color:var(--teal);letter-spacing:.1em;text-transform:uppercase}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.2rem,6vw,6rem);font-weight:700;color:var(--ink);line-height:1.02;margin-bottom:.8rem;animation:up .7s .08s ease both}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.hero-sub{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);letter-spacing:.06em;margin-bottom:.5rem;animation:up .7s .14s ease both}
+.hero-tagline{font-size:1.08rem;color:var(--ink2);line-height:1.72;max-width:480px;margin-bottom:2.2rem;animation:up .7s .2s ease both}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap;animation:up .7s .28s ease both}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.82rem 1.9rem;border-radius:50px;font-weight:600;font-size:.88rem;letter-spacing:.02em;text-decoration:none;transition:all .25s;cursor:pointer;border:none}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--teal);transform:translateY(-2px);box-shadow:0 8px 28px rgba(11,122,110,.3)}
+.btn-outline{border:2px solid var(--ink);color:var(--ink);background:transparent}
+.btn-outline:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+
+/* ─── HERO RIGHT PANEL ─── */
+.hero-right{position:relative;z-index:1;animation:up .8s .15s ease both}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem}
+.kpi{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:1.6rem 1.4rem;position:relative;overflow:hidden;transition:all .25s}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,0,0,.08)}
+.kpi::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%}
+.kpi.t::before{background:var(--teal)}
+.kpi.g::before{background:var(--lime)}
+.kpi.d::before{background:var(--gold)}
+.kpi.n::before{background:var(--ink)}
+.kpi-val{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:700;line-height:1;color:var(--ink)}
+.kpi.t .kpi-val{color:var(--teal)}
+.kpi.g .kpi-val{color:var(--lime)}
+.kpi-lbl{font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-top:.25rem}
+.kpi-note{font-size:.68rem;color:var(--muted);margin-top:.18rem}
+.profile-strip{background:var(--ink);border-radius:14px;padding:1.2rem 1.4rem;display:flex;align-items:center;gap:1rem}
+.profile-strip .icon{font-size:1.3rem}
+.profile-strip .ps-text .name{color:#fff;font-weight:600;font-size:.92rem}
+.profile-strip .ps-text .loc{color:rgba(255,255,255,.5);font-size:.72rem;font-family:'JetBrains Mono',monospace;margin-top:.12rem}
+
+/* ─── MARQUEE ─── */
+.marquee-wrap{background:var(--ink);padding:.9rem 0;overflow:hidden;position:relative}
+.marquee-track{display:flex;gap:3rem;width:max-content;animation:marquee 28s linear infinite;align-items:center}
+.marquee-wrap:hover .marquee-track{animation-play-state:paused}
+.marquee-item{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:rgba(255,255,255,.45);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:.6rem}
+.marquee-dot{width:4px;height:4px;background:var(--teal);border-radius:50%;display:inline-block}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── SECTIONS ─── */
+section{padding:5.5rem 6vw;position:relative}
+.s-label{font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;margin-bottom:.7rem}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--ink);line-height:1.12;margin-bottom:.8rem}
+.s-desc{font-size:1rem;color:var(--muted);line-height:1.72;max-width:520px}
+
+/* ─── CAREER HIGHLIGHTS ─── */
+#highlights{background:var(--white)}
+.hl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.5rem;margin-bottom:3rem}
+.hl-card{background:var(--cream);border-radius:16px;padding:1.8rem 1.5rem;border:1px solid var(--border);transition:all .25s;position:relative;overflow:hidden}
+.hl-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.08);border-color:var(--teal)}
+.hl-card .bg-char{position:absolute;right:-.5rem;bottom:-.8rem;font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:700;color:rgba(0,0,0,.04);line-height:1;pointer-events:none}
+.hl-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:.8rem}
+.hl-icon.t{background:var(--teal-light)}
+.hl-icon.g{background:var(--lime-light)}
+.hl-icon.d{background:var(--gold-light)}
+.hl-icon.n{background:#EEF0F5}
+.hl-big{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:var(--ink);line-height:1}
+.hl-big.teal{color:var(--teal)}
+.hl-lbl{font-size:.8rem;font-weight:600;color:var(--muted);margin-top:.2rem;letter-spacing:.02em}
+.hl-note{font-size:.72rem;color:var(--muted);margin-top:.3rem}
+
+/* Career bullets */
+.career-bullets{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.c-bullet{display:flex;align-items:flex-start;gap:.75rem;padding:1rem 1.2rem;background:var(--cream);border-radius:12px;border:1px solid var(--border)}
+.c-bullet-dot{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--teal),var(--lime));display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#fff;font-weight:700;flex-shrink:0;margin-top:1px}
+.c-bullet-text{font-size:.83rem;color:var(--ink2);line-height:1.5}
+.c-bullet-text strong{color:var(--teal);font-weight:600}
+
+/* ─── EXPERIENCE TIMELINE ─── */
+#experience{background:var(--cream)}
+.timeline{margin-top:3rem;position:relative}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--teal),var(--lime),transparent)}
+.tl-item{padding:0 0 2.5rem 2.5rem;position:relative}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-5px;top:4px;width:12px;height:12px;background:var(--teal);border-radius:50%;border:2px solid var(--cream)}
+.tl-company{font-weight:700;font-size:1.1rem;color:var(--ink);margin-bottom:.15rem}
+.tl-period{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);letter-spacing:.05em;margin-bottom:.7rem}
+.tl-roles{display:flex;flex-direction:column;gap:.6rem}
+.tl-role{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;transition:all .2s}
+.tl-role:hover{border-color:var(--teal);box-shadow:0 4px 16px rgba(11,122,110,.08)}
+.tl-role-title{font-weight:600;font-size:.88rem;color:var(--ink);margin-bottom:.25rem}
+.tl-role-date{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.05em;margin-bottom:.5rem}
+.tl-role-points{list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.tl-role-points li{font-size:.82rem;color:var(--muted);padding-left:1rem;position:relative;line-height:1.5}
+.tl-role-points li::before{content:'▸';position:absolute;left:0;color:var(--teal);font-size:.7rem;top:.1rem}
+.tl-role-points li strong{color:var(--ink2);font-weight:600}
+
+/* ─── SKILLS ─── */
+#skills{background:var(--ink);color:#fff}
+#skills .s-label{color:var(--lime)}
+#skills .s-title{color:#fff}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
+.skill-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:1.8rem 1.5rem;transition:background .2s}
+.skill-card:hover{background:rgba(255,255,255,.08)}
+.sk-icon{font-size:1.4rem;margin-bottom:.9rem}
+.sk-title{font-weight:600;color:#fff;font-size:.95rem;margin-bottom:.5rem}
+.sk-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.sk-tag{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7);padding:.28rem .75rem;border-radius:50px;font-size:.72rem}
+
+/* ─── JOURNEY STAGES ─── */
+#journey{background:var(--white)}
+.stage-row{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-top:2.5rem}
+.stage{background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:1.3rem 1rem;text-align:center;transition:all .25s;position:relative;overflow:hidden}
+.stage::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,var(--teal),var(--lime));transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.stage:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.09);background:var(--white)}
+.stage:hover::after{transform:scaleX(1)}
+.st-num{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted);letter-spacing:.08em;margin-bottom:.4rem}
+.st-icon{font-size:1.5rem;margin-bottom:.4rem}
+.st-name{font-size:.72rem;font-weight:700;color:var(--ink);letter-spacing:.04em;text-transform:uppercase;line-height:1.3}
+.st-desc{font-size:.68rem;color:var(--muted);margin-top:.35rem;line-height:1.4}
+
+/* ─── IMPACT METRICS ─── */
+#impact{background:linear-gradient(145deg,#081529 0%,#0B1F3A 55%,#083328 100%);color:#fff}
+#impact .s-label{color:var(--lime)}
+#impact .s-title{color:#fff}
+.impact-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem;align-items:start}
+.big-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.bs-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:2rem 1.5rem;text-align:center;transition:background .2s}
+.bs-card:hover{background:rgba(255,255,255,.09)}
+.bs-card.hero-stat{grid-column:1/-1;background:var(--teal);border-color:var(--teal)}
+.bs-big{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:700;color:var(--lime);line-height:1}
+.bs-card.hero-stat .bs-big{color:#fff;font-size:3.8rem}
+.bs-lbl{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.65);letter-spacing:.07em;text-transform:uppercase;margin-top:.35rem}
+.bs-detail{font-size:.68rem;color:rgba(255,255,255,.4);margin-top:.2rem}
+.wins{display:flex;flex-direction:column;gap:.9rem}
+.win{display:flex;align-items:flex-start;gap:.9rem;padding:1.1rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;transition:background .2s}
+.win:hover{background:rgba(255,255,255,.08)}
+.win-icon{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--lime));display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0}
+.win-text{font-size:.84rem;color:rgba(255,255,255,.8);line-height:1.5}
+.win-text strong{color:var(--lime);font-weight:600}
+
+/* ─── CHALLENGES ─── */
+#challenges{background:var(--cream)}
+.ch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.8rem}
+.ch-card{background:var(--white);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all .25s}
+.ch-card:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(0,0,0,.09)}
+.ch-head{padding:1.4rem 1.4rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.8rem}
+.ch-dot{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.ch-dot.r{background:#FEECEC}
+.ch-dot.b{background:#EBF0FE}
+.ch-dot.g{background:var(--teal-light)}
+.ch-head-title{font-weight:700;color:var(--ink);font-size:.88rem}
+.ch-body{padding:1.3rem 1.4rem}
+.ch-problem{font-size:.8rem;color:var(--muted);line-height:1.55;margin-bottom:.9rem}
+.ch-sol-lbl{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.1em;color:var(--teal);font-weight:700;text-transform:uppercase;margin-bottom:.4rem}
+.ch-sol{font-size:.8rem;color:var(--ink2);line-height:1.55}
+.ch-result{margin-top:.9rem;padding:.6rem .9rem;background:linear-gradient(90deg,rgba(11,122,110,.08),rgba(107,191,60,.06));border-radius:8px;font-size:.75rem;font-weight:600;color:var(--teal)}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials{background:var(--white)}
+.t-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:3rem}
+.t-card{background:var(--cream);border:1px solid var(--border);border-radius:20px;padding:1.8rem;transition:all .25s;position:relative}
+.t-card:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.07)}
+.t-quote{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--ink2);line-height:1.65;margin-bottom:1.2rem}
+.t-author{display:flex;align-items:center;gap:.75rem}
+.t-avatar{width:38px;height:38px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.75rem;flex-shrink:0}
+.t-avatar.t{background:var(--teal)}
+.t-avatar.g{background:var(--lime)}
+.t-avatar.d{background:var(--gold)}
+.t-name{font-weight:600;font-size:.85rem;color:var(--ink)}
+.t-role{font-size:.73rem;color:var(--muted);margin-top:.1rem}
+.t-mark{position:absolute;top:1.2rem;right:1.5rem;font-family:'Cormorant Garamond',serif;font-size:4rem;color:rgba(0,0,0,.05);line-height:1;font-weight:700}
+
+/* ─── ROADMAP ─── */
+#roadmap{background:var(--ink);color:#fff}
+#roadmap .s-label{color:var(--lime)}
+#roadmap .s-title{color:#fff}
+.phase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
+.phase{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:2rem;position:relative;overflow:hidden;transition:background .2s}
+.phase:hover{background:rgba(255,255,255,.08)}
+.ph-lbl{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--lime);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.7rem}
+.ph-ghost{position:absolute;right:.8rem;top:.2rem;font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:700;color:rgba(255,255,255,.04);line-height:1}
+.ph-title{font-weight:700;color:#fff;font-size:1.1rem;margin-bottom:.7rem}
+.ph-desc{font-size:.85rem;color:rgba(255,255,255,.58);line-height:1.65}
+
+/* ─── CONNECT ─── */
+#connect{background:var(--cream);text-align:center;padding:6rem 6vw}
+.conn-inner{max-width:580px;margin:0 auto}
+.conn-inner .s-label{text-align:center}
+.conn-inner .s-title{margin-bottom:.9rem}
+.conn-desc{font-size:1rem;color:var(--muted);line-height:1.72;margin-bottom:2.2rem}
+.conn-links{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.social-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.82rem 1.8rem;border-radius:50px;font-weight:600;font-size:.88rem;text-decoration:none;transition:all .25s}
+.social-btn.li{background:#0A66C2;color:#fff}
+.social-btn.li:hover{background:#004182;transform:translateY(-2px);box-shadow:0 8px 28px rgba(10,102,194,.35)}
+.social-btn.em{background:var(--teal);color:#fff}
+.social-btn.em:hover{background:#096559;transform:translateY(-2px)}
+.tags-row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.tag{background:rgba(11,17,32,.07);border:1px solid rgba(11,17,32,.1);color:var(--muted);padding:.32rem .85rem;border-radius:50px;font-size:.76rem;font-weight:500}
+
+/* ─── FOOTER ─── */
+footer{background:var(--ink);color:rgba(255,255,255,.4);text-align:center;padding:2rem 6vw;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.05em}
+footer span{color:var(--lime)}
+
+/* ─── ANIMATIONS ─── */
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal.vis{opacity:1;transform:none}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;padding-top:6rem}
+  .hero-right{display:none}
+  .hl-grid{grid-template-columns:1fr 1fr}
+  .career-bullets{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .stage-row{grid-template-columns:repeat(2,1fr)}
+  .impact-layout{grid-template-columns:1fr}
+  .ch-grid,.phase-grid{grid-template-columns:1fr}
+  .t-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-initials">PG</div>
+    <div class="nav-name">Prashant Gupta</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#highlights">Highlights</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#journey">Framework</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#connect" class="nav-cta">Connect →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-accent"></div>
+  <div class="hero-accent2"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span></span><p>Operations &amp; Strategy · EdTech · MBBS Abroad</p></div>
+    <h1>Prashant<br><em>Gupta</em></h1>
+    <p class="hero-sub">Associate Manager — Operations · Physics Wallah AcadFly</p>
+    <p class="hero-tagline">
+      Results-driven operations strategist with 5+ years in EdTech, specialising in MBBS Abroad admissions, financial operations, and building scalable systems that have guided 1,000+ students to their medical careers globally.
+    </p>
+    <div class="hero-actions">
+      <a href="https://www.linkedin.com/in/prashant-gupta-91b972163" target="_blank" class="btn btn-dark">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn Profile
+      </a>
+      <a href="#impact" class="btn btn-outline">See Impact ↓</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="kpi-grid">
+      <div class="kpi t">
+        <div class="kpi-val">₹5Cr+</div>
+        <div class="kpi-lbl">Revenue Generated</div>
+        <div class="kpi-note">FY 2023–24</div>
+      </div>
+      <div class="kpi g">
+        <div class="kpi-val">2,500+</div>
+        <div class="kpi-lbl">Admissions Led</div>
+        <div class="kpi-note">In under 5 months</div>
+      </div>
+      <div class="kpi d">
+        <div class="kpi-val">1,000+</div>
+        <div class="kpi-lbl">Students Supported</div>
+        <div class="kpi-note">End-to-end journeys</div>
+      </div>
+      <div class="kpi n">
+        <div class="kpi-val">130%+</div>
+        <div class="kpi-lbl">Team Growth</div>
+        <div class="kpi-note">Under leadership</div>
+      </div>
+    </div>
+    <div class="profile-strip">
+      <div class="icon">📍</div>
+      <div class="ps-text">
+        <div class="name">Bokaro, Jharkhand, India</div>
+        <div class="loc">itspkgupta163@gmail.com · +91 9570791448</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="mtrack">
+    <span class="marquee-item"><span class="marquee-dot"></span>₹5 Crore+ Revenue · FY 2023–24</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>1,000+ MBBS Students Guided End-to-End</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>2,500+ Admissions in 5 Months</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>130%+ Team Growth Under Leadership</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Documentation: 12+ Days → Under 3 Days</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Top Revenue Generator · Byju's Training Cohort</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>₹2.5 Crore+ Financial Facilitation</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>6-Year Student Support Model</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>₹5 Crore+ Revenue · FY 2023–24</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>1,000+ MBBS Students Guided End-to-End</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>2,500+ Admissions in 5 Months</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>130%+ Team Growth Under Leadership</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Documentation: 12+ Days → Under 3 Days</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Top Revenue Generator · Byju's Training Cohort</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>₹2.5 Crore+ Financial Facilitation</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>6-Year Student Support Model</span>
+  </div>
+</div>
+
+<!-- CAREER HIGHLIGHTS -->
+<section id="highlights">
+  <div class="reveal">
+    <div class="s-label">Career Highlights</div>
+    <div class="s-title">Numbers That Speak</div>
+  </div>
+  <div class="hl-grid reveal">
+    <div class="hl-card">
+      <div class="hl-icon t">💰</div>
+      <div class="hl-big teal">₹5Cr+</div>
+      <div class="hl-lbl">Revenue Generated</div>
+      <div class="hl-note">FY 2023–24 at Physics Wallah</div>
+      <div class="bg-char">₹</div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-icon g">🎓</div>
+      <div class="hl-big" style="color:var(--lime)">2,500+</div>
+      <div class="hl-lbl">Admissions Led</div>
+      <div class="hl-note">In under 5 months, team scale-up phase</div>
+      <div class="bg-char">2K</div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-icon d">🌍</div>
+      <div class="hl-big" style="color:var(--gold)">1,000+</div>
+      <div class="hl-lbl">Students Supported</div>
+      <div class="hl-note">End-to-end MBBS abroad journeys</div>
+      <div class="bg-char">1K</div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-icon n">📈</div>
+      <div class="hl-big">₹2.5Cr+</div>
+      <div class="hl-lbl">Financial Facilitation</div>
+      <div class="hl-note">Coordinated with PayNearby & lending partners</div>
+      <div class="bg-char">₹</div>
+    </div>
+  </div>
+  <div class="career-bullets reveal">
+    <div class="c-bullet">
+      <div class="c-bullet-dot">▸</div>
+      <div class="c-bullet-text">Generated <strong>₹50 lakh+ revenue and 70+ sales units</strong> at BYJU'S, earning 2 rapid promotions within 12 months</div>
+    </div>
+    <div class="c-bullet">
+      <div class="c-bullet-dot">▸</div>
+      <div class="c-bullet-text">Recognised as <strong>Top Revenue Generator</strong> during BYJU'S training — outperformed entire cohort from Day 1</div>
+    </div>
+    <div class="c-bullet">
+      <div class="c-bullet-dot">▸</div>
+      <div class="c-bullet-text"><strong>130%+ team growth</strong> under leadership; expanded to new markets while improving team retention</div>
+    </div>
+    <div class="c-bullet">
+      <div class="c-bullet-dot">▸</div>
+      <div class="c-bullet-text">Built scalable <strong>12-stage operational workflow</strong> for MBBS Abroad supporting 1,000+ students end-to-end</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE TIMELINE -->
+<section id="experience">
+  <div class="reveal">
+    <div class="s-label">Work Experience</div>
+    <div class="s-title">Career Journey</div>
+    <p class="s-desc">5+ years across EdTech, fintech, and operations — always at the intersection of people, process, and growth.</p>
+  </div>
+  <div class="timeline reveal">
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-company">Physics Wallah (PW) · AcadFly MBBS Abroad</div>
+      <div class="tl-period">APR 2024 – PRESENT · NOIDA, UTTAR PRADESH</div>
+      <div class="tl-roles">
+        <div class="tl-role">
+          <div class="tl-role-title">Associate Manager — Operations & Strategy</div>
+          <div class="tl-role-date">NOV 2024 – PRESENT</div>
+          <ul class="tl-role-points">
+            <li>Lead end-to-end operations — admissions pipeline, counselling teams, partner coordination, and strategic planning</li>
+            <li>Drive enrolment growth through data-backed process design, lead conversion optimisation, and cross-functional alignment</li>
+            <li>Manage international university partner relationships across <strong>Russia, Kyrgyzstan, Kazakhstan</strong> and other MBBS-destination countries</li>
+            <li>Oversee complete student lifecycle from inquiry through post-arrival settlement</li>
+          </ul>
+        </div>
+        <div class="tl-role">
+          <div class="tl-role-title">Senior Associate — Admissions & Operations</div>
+          <div class="tl-role-date">AUG 2024 – NOV 2024</div>
+          <ul class="tl-role-points">
+            <li>Managed full admissions pipeline; implemented process improvements reducing admission cycle time</li>
+            <li>Coordinated with financial partners to streamline student fee disbursement and compliance tracking</li>
+          </ul>
+        </div>
+        <div class="tl-role">
+          <div class="tl-role-title">Senior MBBS Abroad Expert</div>
+          <div class="tl-role-date">APR 2024 – AUG 2024</div>
+          <ul class="tl-role-points">
+            <li>Provided expert guidance on university selection, documentation, and visa processes</li>
+            <li>Built referral network and maintained high student satisfaction through personalised counselling</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-company">Physics Wallah (PW) · Senior Academic Counsellor</div>
+      <div class="tl-period">MAR 2023 – NOV 2023</div>
+      <div class="tl-roles">
+        <div class="tl-role">
+          <div class="tl-role-title">Senior Academic Counsellor</div>
+          <div class="tl-role-date">MAR 2023 – NOV 2023</div>
+          <ul class="tl-role-points">
+            <li><strong>₹5+ Crore Revenue & 500+ Admissions</strong> achieved in FY 2023–24, consistently exceeding monthly targets</li>
+            <li><strong>2,500+ Admissions in Under 5 Months</strong> — led and motivated team through high-velocity scale-up phase</li>
+            <li><strong>₹2.5 Crore+ Financial Facilitation</strong> — coordinated with PayNearby and lending partners for seamless fee disbursement</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-company">BYJU'S (Think & Learn Pvt. Ltd.)</div>
+      <div class="tl-period">DEC 2021 – MAR 2023 · VARANASI & RANCHI</div>
+      <div class="tl-roles">
+        <div class="tl-role">
+          <div class="tl-role-title">Senior Inside Sales Associate → Pre-Sales → Business Development Trainee</div>
+          <div class="tl-role-date">DEC 2021 – MAR 2023</div>
+          <ul class="tl-role-points">
+            <li><strong>70+ Sales Units · ₹50 Lakh+ Revenue</strong> in a single quarter, mentoring 5 new associates simultaneously</li>
+            <li>Earned 2 promotions in under 12 months — Trainee → Inside Sales → Senior Inside Sales</li>
+            <li>Top Revenue Generator — outperformed entire training cohort, setting benchmarks from Day 1</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-company">PayNearby</div>
+      <div class="tl-period">FEB 2019 – NOV 2021 · BOKARO, JHARKHAND</div>
+      <div class="tl-roles">
+        <div class="tl-role">
+          <div class="tl-role-title">Business Development Representative</div>
+          <div class="tl-role-date">FEB 2019 – NOV 2021</div>
+          <ul class="tl-role-points">
+            <li>Expanded retailer network across Bokaro district — onboarded and managed merchant partnerships for digital payment services</li>
+            <li>Drove fintech product adoption in semi-urban and rural markets; achieved high merchant retention and cross-sell rates</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="s-label">Core Skills</div>
+    <div class="s-title">Areas of Expertise</div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="sk-icon">🎯</div>
+      <div class="sk-title">Sales & Admissions Operations</div>
+      <div class="sk-tags">
+        <span class="sk-tag">Lead Conversion</span>
+        <span class="sk-tag">Consultative Selling</span>
+        <span class="sk-tag">Pipeline Management</span>
+        <span class="sk-tag">CRM Tools</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="sk-icon">💰</div>
+      <div class="sk-title">Financial Operations</div>
+      <div class="sk-tags">
+        <span class="sk-tag">Revenue Generation</span>
+        <span class="sk-tag">P&L Awareness</span>
+        <span class="sk-tag">Partner Onboarding</span>
+        <span class="sk-tag">Fee Facilitation</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="sk-icon">👥</div>
+      <div class="sk-title">Leadership & Team Building</div>
+      <div class="sk-tags">
+        <span class="sk-tag">Team Management</span>
+        <span class="sk-tag">Mentoring</span>
+        <span class="sk-tag">Cross-functional Collab</span>
+        <span class="sk-tag">Stakeholder Mgmt</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="sk-icon">📊</div>
+      <div class="sk-title">Technology & Analytics</div>
+      <div class="sk-tags">
+        <span class="sk-tag">Microsoft Power BI</span>
+        <span class="sk-tag">MS Office Suite</span>
+        <span class="sk-tag">CRM Platforms</span>
+        <span class="sk-tag">KPI Reporting</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="sk-icon">🌍</div>
+      <div class="sk-title">MBBS Abroad Domain</div>
+      <div class="sk-tags">
+        <span class="sk-tag">Admissions Expert</span>
+        <span class="sk-tag">University Partnerships</span>
+        <span class="sk-tag">Visa Strategy</span>
+        <span class="sk-tag">Academic Counselling</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="sk-icon">⚙️</div>
+      <div class="sk-title">Process & Strategy</div>
+      <div class="sk-tags">
+        <span class="sk-tag">Process Improvement</span>
+        <span class="sk-tag">Strategic Planning</span>
+        <span class="sk-tag">Problem Solving</span>
+        <span class="sk-tag">Innovation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10-STAGE JOURNEY -->
+<section id="journey">
+  <div class="reveal">
+    <div class="s-label">The Framework</div>
+    <div class="s-title">10-Stage Student Journey</div>
+    <p class="s-desc">A structured, end-to-end operational framework — zero gaps, full ownership. No student advances without 100% completion of the previous stage.</p>
+  </div>
+  <div class="stage-row reveal">
+    <div class="stage"><div class="st-num">01</div><div class="st-icon">🤝</div><div class="st-name">Lead Handover</div><div class="st-desc">Goal understanding & complete MBBS journey guidance</div></div>
+    <div class="stage"><div class="st-num">02</div><div class="st-icon">📂</div><div class="st-name">Document Management</div><div class="st-desc">Centralised vault for all academic & personal docs</div></div>
+    <div class="stage"><div class="st-num">03</div><div class="st-icon">🏛️</div><div class="st-name">University Application</div><div class="st-desc">Best-fit shortlisting & application management</div></div>
+    <div class="stage"><div class="st-num">04</div><div class="st-icon">📨</div><div class="st-name">Offer Letter</div><div class="st-desc">Receiving & confirming university admission</div></div>
+    <div class="stage"><div class="st-num">05</div><div class="st-icon">📜</div><div class="st-name">Doc Legalization</div><div class="st-desc">Apostille & attestation of all required documents</div></div>
+    <div class="stage"><div class="st-num">06</div><div class="st-icon">✉️</div><div class="st-name">Invitation Letter</div><div class="st-desc">University invitation letter for visa application</div></div>
+    <div class="stage"><div class="st-num">07</div><div class="st-icon">💰</div><div class="st-name">Financial Clearance</div><div class="st-desc">Tuition fee payment & financial clearance</div></div>
+    <div class="stage"><div class="st-num">08</div><div class="st-icon">🛂</div><div class="st-name">Visa Processing</div><div class="st-desc">Mock interviews, tracking & smooth approval</div></div>
+    <div class="stage"><div class="st-num">09</div><div class="st-icon">✈️</div><div class="st-name">Pre-Departure</div><div class="st-desc">Briefing, forex guidance & travel arrangements</div></div>
+    <div class="stage"><div class="st-num">10</div><div class="st-icon">🌍</div><div class="st-name">Travel & Arrival</div><div class="st-desc">Airport support & 6-year on-ground assistance</div></div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="reveal">
+    <div class="s-label">Results & Impact</div>
+    <div class="s-title">Measurable Outcomes</div>
+  </div>
+  <div class="impact-layout reveal">
+    <div class="big-stats">
+      <div class="bs-card hero-stat">
+        <div class="bs-big">₹5Cr+</div>
+        <div class="bs-lbl">Revenue Generated</div>
+        <div class="bs-detail">FY 2023–24 at Physics Wallah</div>
+      </div>
+      <div class="bs-card">
+        <div class="bs-big">&lt;3</div>
+        <div class="bs-lbl">Days Documentation</div>
+        <div class="bs-detail">Down from 12+ days</div>
+      </div>
+      <div class="bs-card">
+        <div class="bs-big">6</div>
+        <div class="bs-lbl">Years Support</div>
+        <div class="bs-detail">Industry-leading standard</div>
+      </div>
+      <div class="bs-card">
+        <div class="bs-big">100%</div>
+        <div class="bs-lbl">End-to-End Ownership</div>
+        <div class="bs-detail">Zero gaps in 10-stage framework</div>
+      </div>
+    </div>
+    <div class="wins">
+      <div class="win"><div class="win-icon">🏆</div><div class="win-text"><strong>2,500+ admissions</strong> in under 5 months — led high-velocity team scale-up phase</div></div>
+      <div class="win"><div class="win-icon">💬</div><div class="win-text"><strong>First-ever parent communication SLA</strong> system at PW AcadFly — escalation calls reduced significantly</div></div>
+      <div class="win"><div class="win-icon">📋</div><div class="win-text"><strong>Stage-gated checklist system</strong> cut documentation delays from 12+ days to under 3 days</div></div>
+      <div class="win"><div class="win-icon">🛂</div><div class="win-text"><strong>Country-specific visa kits</strong> and mock interviews drove significantly higher approval rates</div></div>
+      <div class="win"><div class="win-icon">💰</div><div class="win-text"><strong>₹2.5 Crore+ financial facilitation</strong> coordinated with PayNearby & lending partners at scale</div></div>
+      <div class="win"><div class="win-icon">📊</div><div class="win-text"><strong>Power BI dashboards & KPI reports</strong> introduced for real-time visibility and continuous improvement</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHALLENGES -->
+<section id="challenges">
+  <div class="reveal">
+    <div class="s-label">Operational Challenges</div>
+    <div class="s-title">Problems Solved Systematically</div>
+    <p class="s-desc">Every challenge became an opportunity to build a better, more resilient process.</p>
+  </div>
+  <div class="ch-grid reveal">
+    <div class="ch-card">
+      <div class="ch-head"><div class="ch-dot r">📋</div><div class="ch-head-title">Documentation Delays</div></div>
+      <div class="ch-body">
+        <div class="ch-problem">Missing NEET scorecards, unsigned affidavits, and incorrect passport copies caused cascading delays across the entire admissions pipeline.</div>
+        <div class="ch-sol-lbl">Solution</div>
+        <div class="ch-sol">Stage-gated checklist, automated reminders, and centralised document vault — creating a single source of truth for all student documents.</div>
+        <div class="ch-result">⚡ Delays reduced from 12+ days → under 3 days</div>
+      </div>
+    </div>
+    <div class="ch-card">
+      <div class="ch-head"><div class="ch-dot b">🛂</div><div class="ch-head-title">Visa Processing Failures</div></div>
+      <div class="ch-body">
+        <div class="ch-problem">Rejections and appointment delays risked missing critical intake windows, threatening an entire cohort's academic year and damaging trust.</div>
+        <div class="ch-sol-lbl">Solution</div>
+        <div class="ch-sol">Country-specific visa kits, mandatory mock interviews, and real-time appointment tracker — ensuring complete, country-calibrated preparation.</div>
+        <div class="ch-result">✅ Significantly higher visa approval rates achieved</div>
+      </div>
+    </div>
+    <div class="ch-card">
+      <div class="ch-head"><div class="ch-dot g">💬</div><div class="ch-head-title">Communication Gaps</div></div>
+      <div class="ch-body">
+        <div class="ch-problem">Lack of proactive updates caused parent anxiety, trust erosion, and unnecessary escalation calls consuming leadership bandwidth.</div>
+        <div class="ch-sol-lbl">Solution</div>
+        <div class="ch-sol">Standardised milestone playbooks, dedicated parent channel with SLA, and weekly status briefings — setting clear, predictable expectations.</div>
+        <div class="ch-result">📉 Escalation calls reduced significantly</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="reveal">
+    <div class="s-label">Professional Recommendations</div>
+    <div class="s-title">What Colleagues Say</div>
+  </div>
+  <div class="t-grid reveal">
+    <div class="t-card">
+      <div class="t-mark">"</div>
+      <div class="t-quote">Prashant is a dynamic personality with excellent interpersonal skills and a positive attitude toward work — dedicated, supportive, and always willing to take initiative. His ability to handle responsibilities with confidence makes him a valuable asset to any organisation.</div>
+      <div class="t-author">
+        <div class="t-avatar t">JJ</div>
+        <div>
+          <div class="t-name">Jaykar Jha</div>
+          <div class="t-role">Business Operations, Physics Wallah · Ex-Reliance Retail · Ex-Jana Small Finance Bank</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-mark">"</div>
+      <div class="t-quote">What sets Prashant apart is his integrity and work ethic. He handled tough markets with calm and clarity. Under his leadership, we consistently saw 130%+ growth, improved team retention, and expansion into new markets. He leads by example — a true asset.</div>
+      <div class="t-author">
+        <div class="t-avatar">VS</div>
+        <div>
+          <div class="t-name">Vishal Kumar Sinha</div>
+          <div class="t-role">Sales and Operations, Physics Wallah</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-mark">"</div>
+      <div class="t-quote">Prashant is a disciplined, hardworking person capable of giving quality results — dedicated and always eager to learn new skills. He has always proved himself as one of the best team players.</div>
+      <div class="t-author">
+        <div class="t-avatar g">JK</div>
+        <div>
+          <div class="t-name">Jaasmine Kaur</div>
+          <div class="t-role">Director, Veracity Global Education</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-mark">"</div>
+      <div class="t-quote">Prashant's dedication and ability to consistently deliver high-quality results set him apart. He demonstrated exceptional analytical and problem-solving skills with a strategic mindset, and was an excellent team player who fostered a collaborative environment.</div>
+      <div class="t-author">
+        <div class="t-avatar d">AK</div>
+        <div>
+          <div class="t-name">Ankit Kumar</div>
+          <div class="t-role">Intern, Infosys</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="reveal">
+    <div class="s-label">Future Vision</div>
+    <div class="s-title">Building for Scale</div>
+  </div>
+  <div class="phase-grid reveal">
+    <div class="phase">
+      <div class="ph-lbl">Phase 01</div>
+      <div class="ph-ghost">01</div>
+      <div class="ph-title">Efficiency</div>
+      <div class="ph-desc">Workflow automation and real-time document tracker — reducing manual effort by 60%+ and freeing the team to focus on what matters: students.</div>
+    </div>
+    <div class="phase">
+      <div class="ph-lbl">Phase 02</div>
+      <div class="ph-ghost">02</div>
+      <div class="ph-title">Connectivity</div>
+      <div class="ph-desc">CRM integration and 24/7 multi-channel support via WhatsApp, in-app, and helpdesk — meeting students and parents where they are, when they need it.</div>
+    </div>
+    <div class="phase">
+      <div class="ph-lbl">Phase 03</div>
+      <div class="ph-ghost">03</div>
+      <div class="ph-title">Scale</div>
+      <div class="ph-desc">20+ new university partnerships and infrastructure for 5x current student volume — building today for a much bigger tomorrow in global medical education.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section id="connect">
+  <div class="conn-inner reveal">
+    <div class="s-label" style="text-align:center">Let's Connect</div>
+    <div class="s-title">Open to Meaningful Conversations</div>
+    <p class="conn-desc">Passionate about Operations, EdTech, MBBS Abroad, and Student Success Management. Always eager to connect with like-minded professionals and explore new opportunities.</p>
+    <div class="conn-links">
+      <a href="https://www.linkedin.com/in/prashant-gupta-91b972163" target="_blank" class="social-btn li">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn Profile
+      </a>
+      <a href="mailto:itspkgupta163@gmail.com" class="social-btn em">
+        ✉️ itspkgupta163@gmail.com
+      </a>
+    </div>
+    <div class="tags-row">
+      <span class="tag">Operations</span>
+      <span class="tag">EdTech</span>
+      <span class="tag">MBBS Abroad</span>
+      <span class="tag">Student Success</span>
+      <span class="tag">Sales Strategy</span>
+      <span class="tag">Process Design</span>
+      <span class="tag">Team Leadership</span>
+      <span class="tag">Hindi & English</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Prashant Gupta</span> · Associate Manager — Operations &amp; Strategy, Physics Wallah AcadFly · Bokaro, Jharkhand · +91 9570791448</p>
+</footer>
+
+<script>
+// Cursor
+const cur = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX - 4 + 'px';
+  cur.style.top = e.clientY - 4 + 'px';
+});
+document.querySelectorAll('a,.btn,.kpi,.stage,.hl-card,.ch-card,.t-card,.skill-card,.phase').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.style.transform = 'scale(3)');
+  el.addEventListener('mouseleave', () => cur.style.transform = 'scale(1)');
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('vis'), i * 60);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Stagger children
+document.querySelectorAll('.hl-card,.stage,.skill-card,.phase,.t-card,.win,.c-bullet,.tl-item').forEach((el,i) => {
+  el.style.transitionDelay = (i % 8) * 50 + 'ms';
+});
+</script>
+</body>
+</html>
